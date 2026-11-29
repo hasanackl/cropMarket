@@ -1,9 +1,11 @@
 using System.Linq.Expressions;
 using CropMarket.Application.Common.Interfaces;
+using CropMarket.Application.Common.Rules;
 using CropMarket.Application.Features.Listings.Dtos;
 using CropMarket.Application.Features.Listings.Requests;
 using CropMarket.Application.Features.Listings.Results;
 using CropMarket.Domain.Entities;
+using CropMarket.Domain.Enums;
 using Microsoft.EntityFrameworkCore;
 
 namespace CropMarket.Application.Features.Listings;
@@ -61,7 +63,7 @@ public class ListingService : IListingService
         var category = ListingCategories.Normalize(request.Category);
         var city = await FindCityAsync(request.Location);
 
-        var error = CheckCategoryAndCity(category, city);
+        var error = CheckCategoryAndCity(category, city) ?? CheckQuantity(request.Unit!.Value, request.AvailableQuantity);
         if (error is not null)
         {
             return error;
@@ -139,7 +141,7 @@ public class ListingService : IListingService
         var category = ListingCategories.Normalize(request.Category);
         var city = await FindCityAsync(request.Location);
 
-        var error = CheckCategoryAndCity(category, city);
+        var error = CheckCategoryAndCity(category, city) ?? CheckQuantity(request.Unit!.Value, request.AvailableQuantity);
         if (error is not null)
         {
             return error;
@@ -219,6 +221,13 @@ public class ListingService : IListingService
         }
 
         return null;
+    }
+
+    // Same rules as for orders (TC35, TC36 in Week 8): at most two decimals, whole numbers for pieces and boxes
+    private static SaveListingResult? CheckQuantity(Unit unit, decimal quantity)
+    {
+        var message = QuantityRules.Check(unit, quantity);
+        return message is null ? null : SaveListingResult.Failure(SaveListingError.InvalidQuantity, message);
     }
 
     private static SaveListingResult NotFound() =>
