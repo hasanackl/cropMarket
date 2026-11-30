@@ -1,5 +1,6 @@
 using System.Linq.Expressions;
 using CropMarket.Application.Common.Interfaces;
+using CropMarket.Application.Common.Rules;
 using CropMarket.Application.Features.Orders.Dtos;
 using CropMarket.Application.Features.Orders.Requests;
 using CropMarket.Application.Features.Orders.Results;
@@ -252,29 +253,8 @@ public class OrderService : IOrderService
 
     // ---------- Shared helpers ----------
 
-    // Used by Create and Update, so the quantity rules live in one place (NFR-02)
-    private static string? CheckQuantity(Unit unit, decimal quantity)
-    {
-        if (quantity <= 0)
-        {
-            return "Quantity must be greater than zero.";
-        }
-
-        // The database keeps quantities as decimal(10,2). More decimals would be rounded on save,
-        // e.g. 0.001 kg became an order of 0.00 kg (found by TC33 in Week 6), so they are rejected here.
-        if (decimal.Round(quantity, 2) != quantity)
-        {
-            return "Quantity can have at most two decimal places.";
-        }
-
-        // Pieces and boxes cannot be split; only kilograms may have decimals
-        if (unit != Unit.Kg && quantity != decimal.Floor(quantity))
-        {
-            return $"Quantity must be a whole number for unit {unit}.";
-        }
-
-        return null;
-    }
+    // Used by Create and Update; the rules themselves are shared with listings (NFR-02)
+    private static string? CheckQuantity(Unit unit, decimal quantity) => QuantityRules.Check(unit, quantity);
 
     private static string NotEnoughStockMessage(decimal requested, decimal available, Unit unit) =>
         $"Requested {requested:0.##} {unit} but only {available:0.##} {unit} is available.";

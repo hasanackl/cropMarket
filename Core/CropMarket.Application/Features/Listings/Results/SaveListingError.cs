@@ -6,5 +6,6 @@ public enum SaveListingError
     InvalidCategory,
     InvalidCity,
     UnitLocked,
-    StockChanged
+    StockChanged,
+    InvalidQuantity
 }

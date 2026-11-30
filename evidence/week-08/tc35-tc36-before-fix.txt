@@ -1,0 +1,101 @@
+  Geri yüklenecek projeler belirleniyor...
+  Geri yükleme için tüm projeler güncel.
+  CropMarket.Domain -> C:\Users\Hasan\croptrader\Core\CropMarket.Domain\bin\Debug\net10.0\CropMarket.Domain.dll
+  CropMarket.Application -> C:\Users\Hasan\croptrader\Core\CropMarket.Application\bin\Debug\net10.0\CropMarket.Application.dll
+  CropMarket.Infrastructure -> C:\Users\Hasan\croptrader\Infrastructure\CropMarket.Infrastructure\bin\Debug\net10.0\CropMarket.Infrastructure.dll
+  CropMarket.Persistence -> C:\Users\Hasan\croptrader\Infrastructure\CropMarket.Persistence\bin\Debug\net10.0\CropMarket.Persistence.dll
+  CropMarket.API -> C:\Users\Hasan\croptrader\Presentation\CropMarket.API\bin\Debug\net10.0\CropMarket.API.dll
+  CropMarket.Tests -> C:\Users\Hasan\croptrader\Tests\CropMarket.Tests\bin\Debug\net10.0\CropMarket.Tests.dll
+C:\Users\Hasan\croptrader\Tests\CropMarket.Tests\bin\Debug\net10.0\CropMarket.Tests.dll (.NETCoreApp,Version=v10.0) için test çalıştırması
+Toplam 1 test dosyası belirtilen desenle eşleşti.
+C:\Users\Hasan\croptrader\Tests\CropMarket.Tests\bin\Debug\net10.0\CropMarket.Tests.dll
+[xUnit.net 00:00:00.00] xUnit.net VSTest Adapter v3.1.5+1b188a7b0a (64-bit .NET 10.0.12)
+[xUnit.net 00:00:00.84]   Discovering: CropMarket.Tests
+[xUnit.net 00:00:00.90]   Discovered:  CropMarket.Tests
+[xUnit.net 00:00:00.94]   Starting:    CropMarket.Tests
+[xUnit.net 00:00:05.55]     CropMarket.Tests.Robustness.ListingQuantityTests.TC35_Create_li
+sting_with_an_invalid_quantity_is_rejected(quantityText: "10.555", unit: Kg) [FAIL]
+   ception
+ 
+[xUnit.net 00:00:05.55]       Assert.False() Failure
+[xUnit.net 00:00:05.55]       Expected: False
+[xUnit.net 00:00:05.55]       Actual:   True
+[xUnit.net 00:00:05.56]       Stack Trace:
+[xUnit.net 00:00:05.56]         C:\Users\Hasan\croptrader\Tests\CropMarket.Tests\Robustness\ListingQuantityTests.cs(43,0): at CropMarket.Tests.Robustness.ListingQuantityTests.TC35_Create_listing_with_an_invalid_quantity_is_rejected(String quantityText, Unit unit)
+[xUnit.net 00:00:05.56]         C:\Users\Hasan\croptrader\Tests\CropMarket.Tests\Robustness\ListingQuantityTests.cs(44,0): at CropMarket.Tests.Robustness.ListingQuantityTests.TC35_Create_listing_with_an_invalid_quantity_is_rejected(String quantityText, Unit unit)
+[xUnit.net 00:00:05.56]         C:\Users\Hasan\croptrader\Tests\CropMarket.Tests\Robustness\ListingQuantityTests.cs(44,0): at CropMarket.Tests.Robustness.ListingQuantityTests.TC35_Create_listing_with_an_invalid_quantity_is_rejected(String quantityText, Unit unit)
+[xUnit.net 00:00:05.56]         --- End of stack trace from previous location ---
+[xUnit.net 00:00:05.56]       Output:
+[xUnit.net 00:00:05.56]         quantity 10.555 Kg: success = True, error = none, saved quantities = [10,56]
+[xUnit.net 00:00:05.58]     CropMarket.Tests.Robustness.ListingQuantityTests.TC35_Create_listing_wit
+h_an_invalid_quantity_is_rejected(quantityText: "2.5", unit: Piece) [FAIL]
+[xUnit.net 00:00:05.58]       Assert.False() Failure
+[xUnit.net 00:00:05.58]       Expected: False
+[xUnit.net 00:00:05.58]       Actual:   True
+[xUnit.net 00:00:05.58]       Stack Trace:
+[xUnit.net 00:00:05.58]         C:\Users\Hasan\croptrader\Tests\CropMarket.Tests\Robustness\ListingQuantityTests.cs(43,0): at CropMarket.Tests.Robustness.ListingQuantityTests.TC35_Create_listing_with_an_invalid_quantity_is_rejected(String quantityText, Unit unit)
+[xUnit.net 00:00:05.58]         C:\Users\Hasan\croptrader\Tests\CropMarket.Tests\Robustness\ListingQuantityTests.cs(44,0): at CropMarket.Tests.Robustness.ListingQuantityTests.TC35_Create_listing_with_an_invalid_quantity_is_rejected(String quantityText, Unit unit)
+[xUnit.net 00:00:05.58]         C:\Users\Hasan\croptrader\Tests\CropMarket.Tests\Robustness\ListingQuantityTests.cs(44,0): at CropMarket.Tests.Robustness.ListingQuantityTests.TC35_Create_listing_with_an_invalid_quantity_is_rejected(String quantityText, Unit unit)
+[xUnit.net 00:00:05.58]         --- End of stack trace from previous location ---
+[xUnit.net 00:00:05.58]       Output:
+[xUnit.net 00:00:05.58]         quantity 2.5 Piece: success = True, error = none, saved quantities = [2,50]
+[xUnit.net 00:00:05.75]     CropMarket.Tests.Robustness.ListingQuantityTests.TC36_Edit_listing_with_
+more_than_two_decimals_keeps_the_old_stock [FAIL]
+[xUnit.net 00:00:05.75]       Assert.False() Failure
+[xUnit.net 00:00:05.75]       Expected: False
+[xUnit.net 00:00:05.75]       Actual:   True
+[xUnit.net 00:00:05.75]       Stack Trace:
+[xUnit.net 00:00:05.75]         C:\Users\Hasan\croptrader\Tests\CropMarket.Tests\Robustness\ListingQuantityTests.cs(62,0): at CropMarket.Tests.Robustness.ListingQuantityTests.TC36_Edit_listing_with_more_than_two_decimals_keeps_the_old_stock()
+[xUnit.net 00:00:05.75]         C:\Users\Hasan\croptrader\Tests\CropMarket.Tests\Robustness\ListingQuantityTests.cs(63,0): at CropMarket.Tests.Robustness.ListingQuantityTests.TC36_Edit_listing_with_more_than_two_decimals_keeps_the_old_stock()
+[xUnit.net 00:00:05.75]         C:\Users\Hasan\croptrader\Tests\CropMarket.Tests\Robustness\ListingQuantityTests.cs(63,0): at CropMarket.Tests.Robustness.ListingQuantityTests.TC36_Edit_listing_with_more_than_two_decimals_keeps_the_old_stock()
+[xUnit.net 00:00:05.75]         --- End of stack trace from previous location ---
+[xUnit.net 00:00:05.76]       Output:
+[xUnit.net 00:00:05.76]         edit to 10.555 kg: success = True, error = none, stock after = 10,56
+[xUnit.net 00:00:05.77]   Finished:    CropMarket.Tests
+  Başarısız CropMarket.Tests.Robustness.ListingQuantityTests.TC35_Create_listing_with_an_invalid_quantity_is_rejected(quantityText: "10.555", unit: Kg) [1 s]
+  Hata İletisi:
+   Assert.False() Failure
+Expected: False
+Actual:   True
+  Yığın İzleme:
+     at CropMarket.Tests.Robustness.ListingQuantityTests.TC35_Create_listing_with_an_invalid_quantity_is_rejected(String quantityText, Unit unit) in C:\Users\Hasan\croptrader\Tests\CropMarket.Tests\Robustness\ListingQuantityTests.cs:line 43
+   at CropMarket.Tests.Robustness.ListingQuantityTests.TC35_Create_listing_with_an_invalid_quantity_is_rejected(String quantityText, Unit unit) in C:\Users\Hasan\croptrader\Tests\CropMarket.Tests\Robustness\ListingQuantityTests.cs:line 44
+   at CropMarket.Tests.Robustness.ListingQuantityTests.TC35_Create_listing_with_an_invalid_quantity_is_rejected(String quantityText, Unit unit) in C:\Users\Hasan\croptrader\Tests\CropMarket.Tests\Robustness\ListingQuantityTests.cs:line 44
+--- End of stack trace from previous location ---
+  Standart Çıkış İletileri:
+ quantity 10.555 Kg: success = True, error = none, saved quantities = [10,56]
+
+
+  Başarısız CropMarket.Tests.Robustness.ListingQuantityTests.TC35_Create_listing_with_an_invalid_quantity_is_rejected(quantityText: "2.5", unit: Piece) [29 ms]
+  Hata İletisi:
+   Assert.False() Failure
+Expected: False
+Actual:   True
+  Yığın İzleme:
+     at CropMarket.Tests.Robustness.ListingQuantityTests.TC35_Create_listing_with_an_invalid_quantity_is_rejected(String quantityText, Unit unit) in C:\Users\Hasan\croptrader\Tests\CropMarket.Tests\Robustness\ListingQuantityTests.cs:line 43
+   at CropMarket.Tests.Robustness.ListingQuantityTests.TC35_Create_listing_with_an_invalid_quantity_is_rejected(String quantityText, Unit unit) in C:\Users\Hasan\croptrader\Tests\CropMarket.Tests\Robustness\ListingQuantityTests.cs:line 44
+   at CropMarket.Tests.Robustness.ListingQuantityTests.TC35_Create_listing_with_an_invalid_quantity_is_rejected(String quantityText, Unit unit) in C:\Users\Hasan\croptrader\Tests\CropMarket.Tests\Robustness\ListingQuantityTests.cs:line 44
+--- End of stack trace from previous location ---
+  Standart Çıkış İletileri:
+ quantity 2.5 Piece: success = True, error = none, saved quantities = [2,50]
+
+
+  Başarısız CropMarket.Tests.Robustness.ListingQuantityTests.TC36_Edit_listing_with_more_than_two_decimals_keeps_the_old_stock [170 ms]
+  Hata İletisi:
+   Assert.False() Failure
+Expected: False
+Actual:   True
+  Yığın İzleme:
+     at CropMarket.Tests.Robustness.ListingQuantityTests.TC36_Edit_listing_with_more_than_two_decimals_keeps_the_old_stock() in C:\Users\Hasan\croptrader\Tests\CropMarket.Tests\Robustness\ListingQuantityTests.cs:line 62
+   at CropMarket.Tests.Robustness.ListingQuantityTests.TC36_Edit_listing_with_more_than_two_decimals_keeps_the_old_stock() in C:\Users\Hasan\croptrader\Tests\CropMarket.Tests\Robustness\ListingQuantityTests.cs:line 63
+   at CropMarket.Tests.Robustness.ListingQuantityTests.TC36_Edit_listing_with_more_than_two_decimals_keeps_the_old_stock() in C:\Users\Hasan\croptrader\Tests\CropMarket.Tests\Robustness\ListingQuantityTests.cs:line 63
+--- End of stack trace from previous location ---
+  Standart Çıkış İletileri:
+ edit to 10.555 kg: success = True, error = none, stock after = 10,56
+
+
+
+Test Çalıştırması Başarısız.
+Toplam test sayısı: 3
+     Başarısız: 3
+ Toplam süre: 6,8931 Saniye

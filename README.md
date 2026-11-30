@@ -1,184 +1,230 @@
-# CropTrader
+# CropTrader – Farmer-to-Consumer Marketplace
 
-A web-based marketplace that connects farmers directly with individual consumers.
+A web application where farmers publish their products and consumers order them directly, without an intermediary.
+Payment is cash on delivery; the platform records the order, keeps the stock correct and lets both sides follow the order status.
 
+> Graduation project, Software Engineering, Altınbaş University (2026–2027).
 > The project is called **CropTrader** in the report. The repository and the code use the name **CropMarket**
 > (`CropMarket.slnx`, `CropMarket.API`, `CropMarket.Web`).
 
-## Project Description
+![Listing detail with the order form](docs/screenshots/04-order.jpg)
 
-Farmers often sell their products through several intermediaries before the products reach the consumer, and each step adds its own cost. As a result, farmers receive only a small part of what consumers pay, and consumers who want to buy directly from producers have few easy ways to find them. CropTrader aims to remove this gap by bringing farmers and consumers together on one simple platform.
+## Project Overview
 
-## Target Users
+CropTrader consists of a React + TypeScript single-page client, an ASP.NET Core Web API (.NET 10) and a SQL Server
+database. A farmer registers, creates listings with price, stock, city and an optional photo, and manages the orders
+that arrive. A consumer searches the listings, places an order with a delivery address and follows its status
+(Pending → Preparing → Delivered, or Cancelled). The API enforces every rule – roles, ownership, quantity limits and
+stock – so the data stays correct even if a request does not come from the web client.
 
-* **Farmers:** small and medium-sized producers who want to sell their products directly and set their own prices.
-* **Consumers:** individuals who want to buy fresh agricultural products directly from producers.
+## Problem
 
-## Features
+Agricultural products usually pass through several intermediaries before they reach the consumer. Across 61 countries,
+farmers receive only about 27% of what consumers spend on food eaten at home (Yi et al., 2021). Small farmers have few
+low-cost ways to sell directly, and consumers who want to buy from producers have no simple place to find them.
+Short food supply chains – few or no intermediaries – are one answer to this (Renting et al., 2003), and for small
+farmers the main barriers to digital tools are cost and digital skills (Gumbi et al., 2023).
 
-|ID|Feature|Priority|Status|
-|-|-|-|-|
-|FR-01|Registration and login as a farmer or a consumer|Must|Implemented (Week 4)|
-|FR-02|Creating product listings with price, quantity and location|Must|Implemented (Week 4)|
-|FR-03|Browsing, searching and filtering listings|Must|Implemented (Week 4)|
-|FR-04|Placing an order directly, with cash on delivery|Must|Implemented (Week 5)|
-|FR-05|Automatic stock update after each order|Must|Implemented (Week 5)|
-|FR-06|Order status tracking by the farmer|Should|Implemented (Week 5)|
-|FR-07|Editing a pending order|Should|Implemented (Week 5)|
-|FR-08|Cancelling a pending order|Should|Implemented (Week 5)|
-|FR-09|New-order notifications for the farmer|Could|Implemented (Week 5)|
-|FR-10|Viewing and editing own listings|Should|Implemented (Week 5)|
-|FR-11|City list stored in the database|Could|Implemented (Week 5)|
-|FR-12|Listing photos|Could|Implemented (Week 5)|
-|FR-13|Changing the password|Should|Implemented (Week 5)|
-|FR-14|Automatic logout when the session expires|Should|Implemented (Week 5)|
+## Objectives
 
-Full requirements, non-functional requirements and user stories: [docs/requirements.md](docs/requirements.md)
+1. Let users register and log in as a **farmer** or a **consumer**.
+2. Let farmers create, edit and photograph product listings with price, available quantity and location.
+3. Let consumers browse and search listings and place orders directly.
+4. Update the available stock automatically and safely, also when two orders arrive at the same time.
+5. Let farmers see incoming orders and update their status; notify them of new orders.
+6. Let consumers change or cancel pending orders.
+7. Record cash on delivery as the payment method of every order.
 
-## Scope
+## Main Features
 
-**Included in the first version:** registration and login with two roles, product listings with photos, search and filtering, direct ordering with cash on delivery, automatic stock update, order editing and cancelling, order status tracking, new-order notifications and account settings.
+| ID | Feature | Status | Evidence |
+|---|---|---|---|
+| FR-01 | Registration and login as farmer or consumer (JWT) | Pass | TC01–TC03, TC24, TC34, UI-01 |
+| FR-02 | Create a listing (price, unit, stock, city, category) | Pass | TC08, TC26, TC35, UI-02 |
+| FR-03 | Browse, search and filter listings (server-side) | Pass | TC06, TC07, TC29, UI-03 |
+| FR-04 | Place an order, cash on delivery | Pass | TC11, TC16, TC29, UI-05 |
+| FR-05 | Stock reduced in the same transaction, protected by a concurrency token | Pass | TC11, TC14, TC17, TC21, TC31 |
+| FR-06 | Farmer sees received orders and moves their status forward | Pass | TC19, TC20, TC29, UI-06, UI-07 |
+| FR-07 | Consumer edits a pending order | Pass | TC22 |
+| FR-08 | Consumer cancels a pending order; the stock is returned | Pass | TC21 |
+| FR-09 | New-order notification bell for the farmer | Pass | TC23, UI-06 |
+| FR-10 | Farmer views and edits own listings | Pass | TC09, TC10, TC36 |
+| FR-11 | 81 provinces of Türkiye stored in the database | Pass | TC07, TC08, UI-09 |
+| FR-12 | One listing photo (JPG, PNG or WebP, max. 2 MB) | Partial – size limit checked in the browser; file type only checked by extension | UI-02, UI-10 |
+| FR-13 | Change password | Pass | TC04, TC05 |
+| FR-14 | Automatic logout when the token expires | Pass | UI-12 |
+| NFR-01 | Search answers in under 2 s with 1,000+ listings | Pass (API level, p95 ≤ 32.1 ms) | TC32 |
+| NFR-02 | Invalid quantities are rejected and the stock does not change | Pass | TC12–TC15, TC30, TC33, TC35, TC36 |
+| NFR-03 | Only farmers create listings; users only change their own data | Pass | TC09, TC18, TC25–TC28 |
 
-**Not included in the first version:** online payment, delivery and cargo tracking, price negotiation or bidding, a mobile application and AI-based price prediction. These are planned as future work.
+TC = automated test, UI = manual browser test. Full list: [docs/testing/test-results.md](docs/testing/test-results.md).
+The interface is available in English and Turkish.
 
 ## Architecture
 
-CropTrader is a three-layer web application: a React single-page frontend in the browser, an ASP.NET Core Web API on the server (controllers, authentication with JWT, business services with Entity Framework Core) and a SQL Server database that only the API can reach.
+![Final architecture](docs/design/architecture.png)
 
-![CropTrader architecture](docs/design/architecture.png)
+The browser talks only to the Web API (HTTP + JSON, `Authorization: Bearer <JWT>`); everything on the right of the trust
+boundary is checked again on the server. Controllers call the application services through interfaces (dependency
+injection). The services hold the business rules and reach the database only through `IAppDbContext`, which the
+Persistence project implements with Entity Framework Core. An order and its stock change are saved in one transaction,
+and the `RowVersion` column on `Listing` makes a conflicting order fail instead of overselling the stock.
+Every error leaves the API as a `ProblemDetails` response. Photos are saved under `wwwroot/uploads` and served as
+static files. There are no external services.
 
-Since Week 3 the business services have moved into the Application project (one folder per feature), and a global error handler and an image storage service were added. The comparison with the Week 3 design is in [Development stage 3](docs/development-stage-3.md) and in Section 14 of the report.
+![Final data model](docs/design/er-diagram.png)
 
-Data model, API endpoints and design decisions: [component interfaces](docs/design/component-interfaces.md) · [design decisions](docs/design/design-decisions.md)
+Compared with the Week 3 design, the services moved from next to EF Core into the Application layer, and a City table,
+listing photos, order cancelling, notifications and a global error handler were added. Design decisions:
+[docs/design/design-decisions.md](docs/design/design-decisions.md) · endpoints: [docs/design/component-interfaces.md](docs/design/component-interfaces.md).
 
-## Technologies
+## Technology Stack
 
-|Layer|Technology|
-|-|-|
-|Backend|ASP.NET Core Web API on .NET 10 (C#), JWT bearer authentication, BCrypt password hashing|
-|Data|Entity Framework Core 10 with SQL Server LocalDB|
-|Frontend|React 19 + TypeScript, Vite, React Router, Tailwind CSS, Font Awesome, i18next (EN/TR)|
-|Tools|Visual Studio (optional), dotnet-ef (local tool), Swagger, Git and GitHub|
+| Layer | Technology | Used for |
+|---|---|---|
+| Backend | ASP.NET Core Web API, .NET 10 (C#) | REST endpoints, validation, ProblemDetails |
+| Security | JWT bearer authentication, BCrypt | Login tokens with role, password hashing |
+| Data | Entity Framework Core 10, SQL Server Express LocalDB | Migrations, transactions, optimistic concurrency |
+| Frontend | React 19, TypeScript, Vite, React Router, Tailwind CSS, Font Awesome, i18next | Single-page client, EN/TR |
+| Tests | xUnit, `WebApplicationFactory`, SQL Server LocalDB test database | Service, API, concurrency, boundary and timing tests |
+| Tooling | `global.json`, local `dotnet-ef` tool, `.nvmrc`, Swagger, GitHub Issues and pull requests | Reproducible setup, API exploration, tracking |
 
-The reasons for these choices are recorded in [docs/design/design-decisions.md](docs/design/design-decisions.md).
+## Installation
 
-## Project Structure
-
-```text
-CropMarket.slnx
-global.json                   .NET SDK version
-dotnet-tools.json             local dotnet-ef tool
-Core/
-  CropMarket.Domain/          entities (User, Listing, Order, City) and enums
-  CropMarket.Application/     Features/ (Auth, Listings, Orders, Cities): services, requests, DTOs, results
-                              Common/Interfaces: IAppDbContext, IPasswordHasher, ITokenService
-Infrastructure/
-  CropMarket.Persistence/     AppDbContext, entity configurations (81 cities seeded), migrations
-  CropMarket.Infrastructure/  BCrypt password hashing and JWT token service
-Presentation/
-  CropMarket.API/             controllers, error handling, image storage, Program.cs, CropMarket.API.http
-  CropMarket.Web/             React + TypeScript client (.nvmrc, .env.example)
-Tests/
-  CropMarket.Tests/           xUnit tests: Services/, Api/, Performance/, Robustness/
-```
-
-## Installation and Running
-
-The complete step-by-step guide, with expected output and common problems, is in
-[docs/installation/installation-guide.md](docs/installation/installation-guide.md).
-Tested versions of all tools and packages: [docs/installation/dependencies.md](docs/installation/dependencies.md).
-
-**Prerequisites (tested versions):** Windows 10/11 · .NET SDK 10.0.401 or newer (pinned in `global.json`) ·
-SQL Server Express LocalDB (tested: SQL Server 2025 LocalDB) · Node.js 22.12 or newer (tested: 22.20.0, see `.nvmrc`) · Git.
-Visual Studio is optional.
-
-**Quick start** (Command Prompt, from the repository folder):
+Tested on Windows 11 with .NET SDK 10.0.401, SQL Server 2025 Express LocalDB, Node.js 22.20.0 and npm 10.9.3.
+LocalDB is Windows-only. Full guide with expected output and common problems:
+[docs/installation/installation-guide.md](docs/installation/installation-guide.md) · tested versions:
+[docs/installation/dependencies.md](docs/installation/dependencies.md).
 
 ```cmd
 git clone https://github.com/hasanackl/cropMarket.git
 cd cropMarket
 dotnet tool restore
-dotnet user-secrets set "Jwt:Key" "<any random text of at least 32 characters>" --project Presentation/CropMarket.API
+cd Presentation\CropMarket.Web
+npm ci
+cd ..\..
+```
+
+## Configuration
+
+| Setting | Where | Notes |
+|---|---|---|
+| `Jwt:Key` | .NET user secrets (never committed) | `dotnet user-secrets set "Jwt:Key" "<at least 32 random characters>" --project Presentation/CropMarket.API`. Without it the API stops with “Jwt:Key is missing”. |
+| Connection string | `Presentation/CropMarket.API/appsettings.json` | `(localdb)\MSSQLLocalDB`, database `CropMarketDb`, Windows authentication |
+| JWT issuer, audience, lifetime | `appsettings.json` (`Jwt:*`) | Token lifetime 60 minutes |
+| Allowed web origin | `appsettings.json` (`Cors:AllowedOrigins`) | `http://localhost:5173` |
+| API address for the web client | `Presentation/CropMarket.Web/.env.development` | Template: `.env.example` (`VITE_API_URL`) |
+
+## Running the Project
+
+```cmd
 dotnet ef database update --project Infrastructure/CropMarket.Persistence --startup-project Presentation/CropMarket.API
 dotnet run --project Presentation/CropMarket.API --launch-profile http
 ```
 
-The API runs at http://localhost:5045 (Swagger: http://localhost:5045/swagger).
-`Presentation/CropMarket.API/CropMarket.API.http` contains example requests for every endpoint.
+The migrations create the database and the 81 provinces. The API listens on http://localhost:5045
+(Swagger: http://localhost:5045/swagger; example requests: `Presentation/CropMarket.API/CropMarket.API.http`).
 
 In a second Command Prompt:
 
 ```cmd
 cd Presentation\CropMarket.Web
-npm ci
 npm run dev
 ```
 
 Open http://localhost:5173.
 
-**Configuration:** the JWT signing key is kept in .NET user secrets and is never committed. All other settings
-(LocalDB connection string, JWT issuer/audience, `Cors:AllowedOrigins`) are in `appsettings.json`; the web client reads
-`VITE_API_URL` from `.env.development` (template: `.env.example`). The migrations create the database and the 81 cities.
-Uploaded listing photos are saved in `Presentation/CropMarket.API/wwwroot/uploads/` and are not added to Git.
-
-## Testing
-
-The test project `Tests/CropMarket.Tests` (xUnit) contains 34 test methods (39 cases):
-
-* **Service tests** for the business rules of `AuthService`, `ListingService` and `OrderService`
-* **API integration tests** with `WebApplicationFactory`: 401, 403, ProblemDetails, the complete order flow
-* **Concurrency tests** for the RowVersion check on the stock
-* **NFR-01 measurement:** search with 1,000 extra listings
-* **Boundary tests** that found two defects (fixed in Week 6)
-
-The tests use their own SQL Server LocalDB database `CropMarketTestDb`, which is created from the migrations at the start of every run.
+## Running Tests
 
 ```cmd
 dotnet test Tests/CropMarket.Tests
 ```
 
-Latest result: 39 passed, 0 failed. Test plan and results: [docs/testing/test-plan.md](docs/testing/test-plan.md) · [docs/testing/test-results.md](docs/testing/test-results.md)
+The tests create their own LocalDB database `CropMarketTestDb` from the migrations. Latest run: **42 passed, 0 failed**
+(36 test methods). They cover the service rules, the API (401/403/ProblemDetails, complete order flow), concurrent
+orders, search time with 1,000 extra listings and boundary cases. Boundary tests found three real defects
+(three-decimal order quantities, a 500 error on a double sign-up, three-decimal listing stock); each was fixed and retested.
+Test plan: [docs/testing/test-plan.md](docs/testing/test-plan.md) · results: [docs/testing/test-results.md](docs/testing/test-results.md) ·
+fresh-clone check: [docs/testing/reproducibility-results.md](docs/testing/reproducibility-results.md).
 
-## Current Status
+## Usage
 
-Week 7 – Reproducibility, installation and integration. The complete use case was run end to end, and the project was installed
-from a fresh clone using only the [installation guide](docs/installation/installation-guide.md): all eight checks passed
-(clone, dependencies, configuration, database and start, main use case, 39/39 tests, web build, solution build).
-The toolchain is pinned (`global.json`, `dotnet-tools.json`, `.nvmrc`) and a scan of all commits found no secrets.
-One problem found by the fresh-clone test was fixed and retested:
-* `npm ci` reported 9 moderate vulnerabilities in development packages (minimatch via eslint); `npm audit fix` removed them.
+A typical session with two browsers (or one normal and one private window):
 
-Details: [Development stage 5](docs/development-stage-5.md) · [Reproducibility results](docs/testing/reproducibility-results.md)
+1. **Farmer:** Register → choose “I'm a farmer” → **+ New Listing**: “Onion”, Vegetables, 30 TL/kg, 80 kg, Ankara, add a photo → **Publish listing**.
+2. **Consumer:** Register as a consumer → search “onion” or choose Ankara → open the listing → quantity 10, delivery address → **Place order**. The page shows “You will pay ₺300.00 on delivery” and the stock drops to 70 kg.
+3. **Farmer:** the bell shows “Steve ordered 10 kg of Onion” → **Received Orders** → set the status to Preparing, then Delivered.
+4. **Consumer:** **My Orders** shows the order as Delivered. A pending order can still be changed or cancelled here.
 
-### Known limitations
+## Screenshots / Demo
 
-* The React client has no automated tests; the screens were checked manually (`evidence/week-06/ui*.png`).
-* The installation was tested on Windows only (LocalDB is Windows-only) and by the developer, not by a second person.
-* The quantity of a listing still accepts more than two decimals (only the order quantity was fixed).
-* NFR-01 was measured inside the test process, without network and browser time.
-* Notifications are checked when the page loads; they are not pushed in real time.
-* Photos are stored on the local disk of the API, not in cloud storage.
-* Online payment, delivery tracking and the mobile application are future work.
+| | |
+|---|---|
+| ![Register](docs/screenshots/01-register.jpg) Register with a role | ![New listing](docs/screenshots/02-new-listing.jpg) New listing with live preview |
+| ![Search](docs/screenshots/03-search.jpg) Search by city | ![Order](docs/screenshots/04-order.jpg) Order form, cash on delivery |
+| ![Notification](docs/screenshots/05-farmer-notification.jpg) Farmer's notification bell | ![Received orders](docs/screenshots/06-received-orders.jpg) Received orders |
+| ![My orders](docs/screenshots/07-my-orders.jpg) Consumer's order status | ![Turkish](docs/screenshots/08-turkish.jpg) Turkish interface |
+| ![Session expired](docs/screenshots/09-session-expired.jpg) Automatic logout | ![Swagger](docs/screenshots/10-swagger.jpg) API in Swagger |
 
-## Documentation
+Personal data in the screenshots is blurred. More evidence per week: [`evidence/`](evidence/).
 
-* [Project description](docs/project-description.md)
-* [Requirements](docs/requirements.md)
-* [References](docs/references.md)
-* [Design decisions](docs/design/design-decisions.md)
-* [Component interfaces and API endpoints](docs/design/component-interfaces.md)
-* [Week 3 progress](docs/weekly-progress/week03.md)
-* [Development stage 1](docs/development-stage-1.md)
-* [Week 4 progress](docs/weekly-progress/week04.md)
-* [Development stage 2](docs/development-stage-2.md)
-* [Development stage 3](docs/development-stage-3.md)
-* [Week 5 progress](docs/weekly-progress/week05.md)
-* [Development stage 4](docs/development-stage-4.md)
-* [Test plan](docs/testing/test-plan.md)
-* [Test results](docs/testing/test-results.md)
-* [Week 6 progress](docs/weekly-progress/week06.md)
-* [Installation guide](docs/installation/installation-guide.md)
-* [Dependencies and tested environment](docs/installation/dependencies.md)
-* [Development stage 5](docs/development-stage-5.md)
-* [Reproducibility results](docs/testing/reproducibility-results.md)
-* [Week 7 progress](docs/weekly-progress/week07.md)
+## Repository Structure
+
+```text
+CropMarket.slnx                 solution
+global.json, dotnet-tools.json  pinned .NET SDK and local dotnet-ef tool
+Core/
+  CropMarket.Domain/            entities (User, Listing, Order, City) and enums
+  CropMarket.Application/       Features/ (Auth, Listings, Orders, Cities): services, requests, DTOs, results
+                                Common/Interfaces (IAppDbContext, IPasswordHasher, ITokenService), Common/Rules (QuantityRules)
+Infrastructure/
+  CropMarket.Persistence/       AppDbContext, entity configurations, migrations, 81-city seed
+  CropMarket.Infrastructure/    BCrypt password hashing, JWT token service
+Presentation/
+  CropMarket.API/               controllers, error handling, image storage, Program.cs, .http examples
+  CropMarket.Web/               React + TypeScript client (.nvmrc, .env.example)
+Tests/
+  CropMarket.Tests/             Services/, Api/, Performance/, Robustness/
+docs/                           requirements, design, installation, testing, development stages, weekly progress, screenshots
+evidence/                       screenshots and logs collected each week (week-04 … week-08)
+```
+
+A guide to the documents is in [docs/README.md](docs/README.md).
+
+## Known Limitations
+
+* Tested on Windows only (SQL Server Express LocalDB) and installed from a fresh clone by the developer, not by a second person.
+* The React client has no automated tests; its screens were checked manually.
+* Search time (NFR-01) was measured inside the API test process, without network and browser time.
+* A photo is accepted by file extension and size; its content is not inspected.
+* Notifications are loaded when a page opens; they are not pushed in real time.
+* Photos are stored on the API's local disk, not in cloud storage.
+* An order contains one listing only (no shopping cart); payment is cash on delivery and is not processed by the platform.
+* The system was evaluated with sample data, not with real farmers and consumers.
+
+## Future Improvements
+
+* Online payment through a payment provider, and delivery tracking.
+* A mobile application that reuses the existing REST API.
+* A shopping cart with several listings per order.
+* Real-time notifications (for example with SignalR) and e-mail confirmations.
+* Cloud storage for photos and a portable database setup (Docker or PostgreSQL) for Linux and macOS.
+* Automated tests for the React client and a CI pipeline on GitHub Actions.
+* Price suggestions based on past listings and orders.
+
+## Authors
+
+**Hasan Açıkel** – Software Engineering, Altınbaş University. Requirements, design, implementation, tests and documentation.
+Supervisor: Dr. F. Kuzey Edes Huyal.
+
+## References
+
+* Yi, J., Meemken, E.-M., Mazariegos-Anastassiou, V., et al. (2021). Post-farmgate food value chains make up most of consumer food expenditures globally. *Nature Food, 2*(6), 417–425. https://doi.org/10.1038/s43016-021-00279-9
+* Renting, H., Marsden, T. K., & Banks, J. (2003). Understanding alternative food networks: Exploring the role of short food supply chains in rural development. *Environment and Planning A, 35*(3), 393–411. https://doi.org/10.1068/a3510
+* Gumbi, N., Gumbi, L., & Twinomurinzi, H. (2023). Towards sustainable digital agriculture for smallholder farmers: A systematic literature review. *Sustainability, 15*(16), 12530. https://doi.org/10.3390/su151612530
+* Nottingham, M., Wilde, E., & Hollenbeck, S. (2023). *Problem details for HTTP APIs* (RFC 9457). IETF. https://www.rfc-editor.org/rfc/rfc9457
+* Microsoft. (n.d.). *Handling concurrency conflicts – EF Core*. https://learn.microsoft.com/en-us/ef/core/saving/concurrency
+* Microsoft. (n.d.). *Safe storage of app secrets in development in ASP.NET Core*. https://learn.microsoft.com/en-us/aspnet/core/security/app-secrets
+* Microsoft. (n.d.). *Integration tests in ASP.NET Core*. https://learn.microsoft.com/en-us/aspnet/core/test/integration-tests
+
+All sources used in the project: [docs/references.md](docs/references.md).
