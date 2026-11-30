@@ -122,3 +122,29 @@ so network and browser rendering time are not included.
 * NFR-01 was measured inside the test process (no network, no browser). A browser measurement is planned with the installation guide in Week 7.
 * Photo upload (FR-12) and the city list (FR-11) were not covered by new automated tests; they were checked manually in Week 5.
 * FR-14 (logout when the token expires) has no automated test.
+
+## 7. Week 8 additions
+
+### TC35 / TC36 – Listing stock with more than two decimals
+
+The Week 6 limitation (“the quantity of a listing still accepts more than two decimals”) was turned into tests first.
+`ListingQuantityTests` creates a listing with 10.555 kg and with 2.5 pieces (TC35) and edits a 50 kg listing to 10.555 kg (TC36).
+
+| Step | Result | Evidence |
+|---|---|---|
+| Before the fix | 3 of 3 failed: 10.555 kg was saved as 10.56, 2.5 pieces as 2.50, and the edit changed the stock to 10.56 | [tc35-tc36-before-fix.txt](../../evidence/week-08/tc35-tc36-before-fix.txt) |
+| Cause | `ListingService` checked only `[Range]`; the order quantity rules (TC33) lived inside `OrderService` | – |
+| Fix | The rules moved to `Common/Rules/QuantityRules` and are used by orders and listings (`SaveListingError.InvalidQuantity` → HTTP 400) | commit `fix: apply order quantity rules to listing stock` |
+| After the fix | 3 of 3 passed: `InvalidQuantity`, nothing saved, stock still 50.00 | [tc35-tc36-after-fix.txt](../../evidence/week-08/tc35-tc36-after-fix.txt) |
+| Regression | 42 passed, 0 failed (14 s) | [all-tests-42-passed.txt](../../evidence/week-08/all-tests-42-passed.txt) |
+
+### Manual UI tests (Week 8)
+
+| ID | Scenario | Expected result | Actual result | Status | Evidence |
+|----|----------|-----------------|---------------|--------|----------|
+| UI-09 | Farmer opens the city list on the New listing form | Provinces from the database, alphabetical, Turkish letters correct | Adana, Adıyaman, Afyonkarahisar, Ağrı … shown correctly | PASS | [ui09](../../evidence/week-08/ui09-cities.png) |
+| UI-10 | Farmer chooses a photo larger than 2 MB | Photo refused, nothing uploaded | “This photo is larger than 2 MB. Please choose a smaller one.” | PASS | [ui10](../../evidence/week-08/ui10-photo-too-large.png) |
+| UI-12 | Token lifetime set to 1 minute, user waits after login | Automatic logout | Login page with “Your session has expired. Please log in again.” | PASS | [ui12](../../evidence/week-08/ui12-auto-logout.png) |
+| UI-04, UI-11, UI-13 | 0.001 kg in the browser; GIF/PDF photo; search time in the browser | – | Not performed | Not run | – |
+
+Requirement-by-requirement status: [requirements-traceability.md](requirements-traceability.md).
