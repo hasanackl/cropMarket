@@ -6,6 +6,9 @@ Payment is cash on delivery; the platform records the order, keeps the stock cor
 > Graduation project, Software Engineering, Altınbaş University (2026–2027).
 > The project is called **CropTrader** in the report. The repository and the code use the name **CropMarket**
 > (`CropMarket.slnx`, `CropMarket.API`, `CropMarket.Web`).
+>
+> **Final version:** tag [`v1.0.0`](https://github.com/hasanackl/cropMarket/releases/tag/v1.0.0), verified from a fresh clone
+> (build, 42/42 tests, main use case) – see [final verification](docs/testing/test-results.md#8-week-9-final-verification).
 
 ![Listing detail with the order form](docs/screenshots/04-order.jpg)
 
@@ -167,6 +170,7 @@ A typical session with two browsers (or one normal and one private window):
 | ![Session expired](docs/screenshots/09-session-expired.jpg) Automatic logout | ![Swagger](docs/screenshots/10-swagger.jpg) API in Swagger |
 
 Personal data in the screenshots is blurred. More evidence per week: [`evidence/`](evidence/).
+The 8-minute demonstration plan is in [docs/presentation/demo-plan.md](docs/presentation/demo-plan.md).
 
 ## Repository Structure
 
@@ -185,8 +189,8 @@ Presentation/
   CropMarket.Web/               React + TypeScript client (.nvmrc, .env.example)
 Tests/
   CropMarket.Tests/             Services/, Api/, Performance/, Robustness/
-docs/                           requirements, design, installation, testing, development stages, weekly progress, screenshots
-evidence/                       screenshots and logs collected each week (week-04 … week-08)
+docs/                           requirements, design, installation, testing, development stages, weekly progress, presentation, screenshots
+evidence/                       screenshots and logs collected each week (week-04 … week-09)
 ```
 
 A guide to the documents is in [docs/README.md](docs/README.md).
