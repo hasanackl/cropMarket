@@ -10,8 +10,6 @@ Payment is cash on delivery; the platform records the order, keeps the stock cor
 > **Final version:** tag [`v1.0.0`](https://github.com/hasanackl/cropMarket/releases/tag/v1.0.0), verified from a fresh clone
 > (build, 42/42 tests, main use case) – see [final verification](docs/testing/test-results.md#8-week-9-final-verification).
 
-![Listing detail with the order form](docs/screenshots/04-order.jpg)
-
 ## Project Overview
 
 CropTrader consists of a React + TypeScript single-page client, an ASP.NET Core Web API (.NET 10) and a SQL Server
