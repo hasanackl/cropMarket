@@ -148,3 +148,24 @@ The Week 6 limitation (“the quantity of a listing still accepts more than two 
 | UI-04, UI-11, UI-13 | 0.001 kg in the browser; GIF/PDF photo; search time in the browser | – | Not performed | Not run | – |
 
 Requirement-by-requirement status: [requirements-traceability.md](requirements-traceability.md).
+
+## 8. Week 9 final verification
+
+The submitted version was verified again before the final demonstration: commit `d029c24` (main) was cloned into an
+empty folder on 30 November 2026 (Windows 11 Pro, .NET SDK 10.0.401, Node.js 22.20.0, npm 10.9.3, SQL Server LocalDB)
+and only the commands of the [installation guide](../installation/installation-guide.md) were used.
+Full output: [final-audit.txt](../../evidence/week-09/final-audit.txt).
+
+| ID | Check | Actual result | Status |
+|----|-------|---------------|--------|
+| A1 | Fresh clone | 325 tracked files of `d029c24` | PASS |
+| A2 | Restore | `dotnet tool restore` (dotnet-ef 10.0.14), NuGet restore of 6 projects | PASS |
+| A3 | Build | `dotnet build CropMarket.slnx`: 0 warnings, 0 errors | PASS |
+| A4 | Automated tests | `dotnet test`: 42 passed, 0 failed, 0 skipped (16 s) | PASS |
+| A5 | Web client | `npm ci` (185 packages) and `npm run build` succeeded | PASS |
+| A6 | Dependencies | `npm audit --omit=dev`: 0 vulnerabilities | PASS |
+| A7 | Secrets | No private keys or key/password/token values in the history; `.env` files contain only the local API URL | PASS |
+| A8 | History | 53 commits on main by the student | PASS |
+| A9 | Main use case | Order #12 (6 kg tomatoes, ₺450.00, cash on delivery) moved Pending → Preparing → Delivered; the consumer sees Delivered ([screenshot](../../evidence/week-09/a9-order12-delivered.png)) | PASS |
+
+No defect was found, so no code was changed in Week 9.

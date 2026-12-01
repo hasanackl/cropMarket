@@ -1,0 +1,119 @@
+Week 9 final audit - 2026-11-30 19:00
+===== Environment
+OS: Microsoft Windows 11 Pro 10.0.26200
+dotnet: 10.0.401
+node: v22.20.0
+npm: 10.9.3
+git: git version 2.45.1.windows.1
+===== Your working copy
+## docs/week9-final
+local HEAD : d029c24 2026-11-30 18:50:18 +0300 docs: add week 8 progress log
+origin/main: d029c24 2026-11-30 18:50:18 +0300 docs: add week 8 progress log
+===== Branches (remote)
+  origin/HEAD -> origin/main
+  origin/docs/week7-installation
+  origin/docs/week8-report-readme
+  origin/feat/week4-prototype
+  origin/feat/week5-orders
+  origin/main
+  origin/test/week6
+===== Tags
+===== Commit authors on main
+    44	Hasan <e-mail hidden>
+     9	Hasan Açıkel <e-mail hidden>
+===== AI attribution lines on main (expected: none)
+(end of list)
+===== Commit count on main
+53
+===== Secret scan over the whole history
+Secret-like files ever committed (.env*, secrets.json, *.pfx, *.key, *.pem, *.p12):
+Presentation/CropMarket.Web/.env.development
+Presentation/CropMarket.Web/.env.example
+Key/password/secret/token values in config files (current main):
+Long random-looking strings in config files (current main):
+origin/main:Presentation/CropMarket.Web/package.json:14:    "@fortawesome/fontawesome-svg-core": "^7.3.1",
+origin/main:Presentation/CropMarket.Web/package.json:15:    "@fortawesome/free-solid-svg-icons": "^7.3.1",
+Private keys anywhere in history:
+(end of secret scan)
+===== Fresh clone of origin/main -> C:\Users\Hasan\cm-final-audit
+cloned commit: d029c2470fa86845888cb760bb9a68869e00ebc0 2026-11-30 18:50:18 +0300 docs: add week 8 progress log
+tracked files: 325
+===== dotnet tool restore
+'dotnet-ef' aracı (sürüm '10.0.14') geri yüklendi. Kullanılabilen komutlar: dotnet-ef
+
+Geri yükleme başarılı oldu.
+===== dotnet build
+  Geri yüklenecek projeler belirleniyor...
+  C:\Users\Hasan\cm-final-audit\Core\CropMarket.Domain\CropMarket.Domain.csproj geri yüklendi (161 ms içinde).
+  C:\Users\Hasan\cm-final-audit\Infrastructure\CropMarket.Infrastructure\CropMarket.Infrastructure.csproj geri yüklendi (1,56 sn içinde).
+  C:\Users\Hasan\cm-final-audit\Core\CropMarket.Application\CropMarket.Application.csproj geri yüklendi (1,56 sn içinde).
+  C:\Users\Hasan\cm-final-audit\Infrastructure\CropMarket.Persistence\CropMarket.Persistence.csproj geri yüklendi (1,63 sn içinde).
+  C:\Users\Hasan\cm-final-audit\Tests\CropMarket.Tests\CropMarket.Tests.csproj geri yüklendi (1,71 sn içinde).
+  C:\Users\Hasan\cm-final-audit\Presentation\CropMarket.API\CropMarket.API.csproj geri yüklendi (1,77 sn içinde).
+  v22.20.0
+  Restoring dependencies using 'npm'. This may take several minutes...
+  CropMarket.Domain -> C:\Users\Hasan\cm-final-audit\Core\CropMarket.Domain\bin\Debug\net10.0\CropMarket.Domain.dll
+  CropMarket.Application -> C:\Users\Hasan\cm-final-audit\Core\CropMarket.Application\bin\Debug\net10.0\CropMarket.Application.dll
+  CropMarket.Infrastructure -> C:\Users\Hasan\cm-final-audit\Infrastructure\CropMarket.Infrastructure\bin\Debug\net10.0\CropMarket.Infrastructure.dll
+  CropMarket.Persistence -> C:\Users\Hasan\cm-final-audit\Infrastructure\CropMarket.Persistence\bin\Debug\net10.0\CropMarket.Persistence.dll
+  CropMarket.API -> C:\Users\Hasan\cm-final-audit\Presentation\CropMarket.API\bin\Debug\net10.0\CropMarket.API.dll
+  CropMarket.Tests -> C:\Users\Hasan\cm-final-audit\Tests\CropMarket.Tests\bin\Debug\net10.0\CropMarket.Tests.dll
+  
+  added 185 packages, and audited 192 packages in 59s
+  
+  48 packages are looking for funding
+    run `npm fund` for details
+  
+  found 0 vulnerabilities
+  WorkingDirectory: C:\Users\Hasan\cm-final-audit\Presentation\CropMarket.Web
+  ProcessStartInfo.WorkingDirectory: C:\Users\Hasan\cm-final-audit\Presentation\CropMarket.Web\
+
+Oluşturma başarılı oldu.
+    0 Uyarı
+    0 Hata
+
+Geçen Süre 00:01:05.82
+BUILD EXIT CODE: 0
+===== dotnet test
+  Geri yüklenecek projeler belirleniyor...
+  Geri yükleme için tüm projeler güncel.
+  CropMarket.Domain -> C:\Users\Hasan\cm-final-audit\Core\CropMarket.Domain\bin\Debug\net10.0\CropMarket.Domain.dll
+  CropMarket.Application -> C:\Users\Hasan\cm-final-audit\Core\CropMarket.Application\bin\Debug\net10.0\CropMarket.Application.dll
+  CropMarket.Infrastructure -> C:\Users\Hasan\cm-final-audit\Infrastructure\CropMarket.Infrastructure\bin\Debug\net10.0\CropMarket.Infrastructure.dll
+  CropMarket.Persistence -> C:\Users\Hasan\cm-final-audit\Infrastructure\CropMarket.Persistence\bin\Debug\net10.0\CropMarket.Persistence.dll
+  CropMarket.API -> C:\Users\Hasan\cm-final-audit\Presentation\CropMarket.API\bin\Debug\net10.0\CropMarket.API.dll
+  CropMarket.Tests -> C:\Users\Hasan\cm-final-audit\Tests\CropMarket.Tests\bin\Debug\net10.0\CropMarket.Tests.dll
+C:\Users\Hasan\cm-final-audit\Tests\CropMarket.Tests\bin\Debug\net10.0\CropMarket.Tests.dll (.NETCoreApp,Version=v10.0) için test çalıştırması
+Toplam 1 test dosyası belirtilen desenle eşleşti.
+
+Başarılı!  - Başarısız:     0, Başarılı:    42, Atlanan:     0, Toplam:    42, Süre: 16 s - CropMarket.Tests.dll (net10.0)
+TEST EXIT CODE: 0
+===== Web client: npm ci + npm run build
+
+added 185 packages in 35s
+NPM CI EXIT CODE: 0
+
+> cropmarket.web@0.0.0 build
+> tsc -b && vite build
+
+vite v8.3.5 building client environment for production...
+transforming...
+✓ 124 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                                              0.47 kB │ gzip:   0.30 kB
+dist/assets/inter-vietnamese-wght-normal-CBcvBZtf.woff2     10.25 kB
+dist/assets/inter-greek-ext-wght-normal-DlzME5K_.woff2      11.23 kB
+dist/assets/inter-cyrillic-wght-normal-DqGufNeO.woff2       18.74 kB
+dist/assets/inter-greek-wght-normal-CkhJZR-_.woff2          18.99 kB
+dist/assets/inter-cyrillic-ext-wght-normal-BOeWTOD4.woff2   25.96 kB
+dist/assets/inter-latin-wght-normal-Dx4kXJAl.woff2          48.25 kB
+dist/assets/inter-latin-ext-wght-normal-DO1Apj_S.woff2      85.06 kB
+dist/assets/index-DmJFUm1z.css                              29.51 kB │ gzip:   6.22 kB
+dist/assets/index-CfbH-NZN.js                              496.12 kB │ gzip: 147.32 kB
+
+✓ built in 496ms
+WEB BUILD EXIT CODE: 0
+===== npm audit (production dependencies)
+found 0 vulnerabilities
+===== Done 2026-11-30 19:02
